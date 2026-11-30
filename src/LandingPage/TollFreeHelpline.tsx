@@ -1,3 +1,4 @@
+
 import React from "react";
 import { PhoneCall } from "lucide-react";
 
@@ -11,115 +12,142 @@ const PHONE_LINK = "tel:+914041897778";
 const TollFreeHelpline: React.FC<TollFreeHelplineProps> = ({
   variant = "floating",
 }) => {
-  const isFloating = variant === "floating";
+  // FOOTER VERSION
+  if (variant === "footer") {
+    return (
+      <a
+        href={PHONE_LINK}
+        aria-label={`Call helpline ${PHONE_NUMBER}`}
+        className="
+          inline-flex max-w-full
+          flex-wrap items-center
+          justify-center gap-2
+          rounded-full
+          border border-[#C9DDF5]
+          bg-gradient-to-r
+          from-[#EAF2FF] via-white to-[#E6F6EC]
+          px-3 py-2.5
+          shadow-sm
+          transition-all duration-300
+          hover:-translate-y-0.5
+          hover:shadow-md
+          sm:gap-3 sm:px-5 sm:py-3
+        "
+      >
+        <PhoneCall
+          size={18}
+          className="shrink-0 text-[#2F5FAA]"
+        />
 
-  const pill = (
+        <span
+          className="
+            text-[12px] font-bold
+            text-[#173E78]
+            sm:text-base
+          "
+        >
+          Toll Free: {PHONE_NUMBER}
+        </span>
+
+        <span
+          className="
+            rounded-full
+            bg-[#F97316]/15
+            px-2 py-1
+            text-[10px] font-bold
+            text-[#D85B0B]
+            sm:px-3 sm:text-xs
+          "
+        >
+          24/7 · 365 Days
+        </span>
+      </a>
+    );
+  }
+
+  // FLOATING VERSION
+  return (
     <a
       href={PHONE_LINK}
-      aria-label={`Call OXYGLOBAL Toll Free helpline ${PHONE_NUMBER}, available 24/7`}
-      className={`
-        group inline-flex
-        items-center justify-center
-        rounded-full
+      aria-label={`Call OXYGLOBAL helpline ${PHONE_NUMBER}`}
+      className="
+        fixed right-3
+        bottom-[calc(12px+env(safe-area-inset-bottom))]
+        z-[100]
+        inline-flex items-center
+        gap-1.5 rounded-full
         border border-[#D6E4F5]
-        bg-[#F1F6FD]
-        text-[#2F5FAA]
+        bg-white/95 px-2.5 py-1.5
+        text-[#173E78]
+        shadow-[0_8px_24px_rgba(47,95,170,0.16)]
+        backdrop-blur-md
         transition-all duration-300
+        hover:-translate-y-0.5
         hover:border-[#2F5FAA]
-        hover:bg-[#E7F0FB]
-        ${
-          isFloating
-            ? "gap-x-2 px-2.5 py-1.5 sm:gap-x-2 sm:px-3 sm:py-2 shadow-[0_6px_20px_rgba(47,95,170,0.2)] hover:-translate-y-0.5 hover:shadow-[0_10px_26px_rgba(47,95,170,0.26)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#36A35C] focus-visible:ring-offset-2 backdrop-blur-md bg-[#F1F6FD]/95"
-            : "gap-x-2.5 gap-y-2 px-3 py-2.5 max-w-full flex-wrap hover:shadow-[0_4px_14px_rgba(47,95,170,0.12)]"
-        }
-      `}
+        hover:bg-[#F1F6FD]
+        hover:shadow-[0_10px_28px_rgba(47,95,170,0.22)]
+        focus-visible:outline
+        focus-visible:outline-2
+        focus-visible:outline-offset-2
+        focus-visible:outline-[#36A35C]
+        sm:bottom-5 sm:right-5
+        sm:gap-2 sm:px-3 sm:py-1.5
+      "
     >
       {/* PHONE ICON */}
       <span
-        className={`
-          relative flex shrink-0
-          items-center justify-center
+        className="
+          relative flex h-7 w-7
+          shrink-0 items-center justify-center
           rounded-full bg-[#2F5FAA]/10
           text-[#2F5FAA]
-          transition-transform duration-300
-          group-hover:scale-105
-          ${
-            isFloating
-              ? "h-7 w-7 sm:h-[30px] sm:w-[30px]"
-              : "h-8 w-8"
-          }
-        `}
+          sm:h-8 sm:w-8
+        "
       >
         <PhoneCall
-          size={isFloating ? 15 : 17}
+          size={14}
           strokeWidth={2.1}
-          className="text-[#2F5FAA]"
+          className="sm:h-[15px] sm:w-[15px]"
         />
 
-        {/* ACTIVE STATUS INDICATOR */}
+        {/* ONLINE STATUS DOT */}
         <span
           className="
             absolute -right-0.5 -top-0.5
-            flex h-2.5 w-2.5
-            items-center justify-center
+            h-2.5 w-2.5 rounded-full
+            border border-white
+            bg-[#36A35C]
           "
-        >
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#36A35C] opacity-75" />
-          <span className="relative inline-flex h-2 w-2 rounded-full border border-white bg-[#36A35C]" />
-        </span>
+        />
       </span>
 
       {/* NUMBER */}
       <span
-        className={`
-          whitespace-nowrap font-bold
-          text-[#173D7B]
-          ${
-            isFloating
-              ? "text-[12px] sm:text-[13px] tracking-tight"
-              : "text-[13px] sm:text-[14px]"
-          }
-        `}
+        className="
+          whitespace-nowrap
+          text-[11.5px] font-bold
+          tracking-tight text-[#173E78]
+          sm:text-[13px]
+        "
       >
         Toll Free: {PHONE_NUMBER}
       </span>
 
-      {/* AVAILABILITY */}
+      {/* 24/7 BADGE */}
       <span
-        className={`
+        className="
           whitespace-nowrap rounded-full
           bg-[#E5F5EA]
-          font-semibold text-[#166534]
-          ${
-            isFloating
-              ? "px-2 py-0.5 text-[9.5px] sm:text-[10px]"
-              : "px-2.5 py-1 text-[10px]"
-          }
-        `}
+          px-2 py-0.5
+          text-[10px] font-semibold
+          text-[#258344]
+          sm:text-[10.5px]
+        "
       >
         24/7
       </span>
     </a>
   );
-
-  if (isFloating) {
-    return (
-      <aside
-        aria-label="Floating Helpline"
-        className="
-          fixed right-3
-          bottom-[calc(14px+env(safe-area-inset-bottom))]
-          z-[100]
-          sm:bottom-5 sm:right-5
-          md:bottom-6 md:right-6
-        "
-      >
-        {pill}
-      </aside>
-    );
-  }
-
-  return pill;
 };
 
 export default TollFreeHelpline;

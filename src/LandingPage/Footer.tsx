@@ -1,9 +1,7 @@
 
 import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
-import OXYLOGO from "../assets/img/oxyglobal.webp";
-import TollFreeHelpline from "./TollFreeHelpline";
+import OXYLOGO from "../assets/img/oxyglobal.png";
 
 import {
   MapPin,
@@ -14,7 +12,33 @@ import {
   Layers3,
   MessageSquareQuote,
   Boxes,
+  PhoneCall,
+  ArrowUp,
 } from "lucide-react";
+
+// HELPLINE DETAILS
+const HELPLINE_NUMBER = "040 4189 7778";
+const HELPLINE_LINK = "tel:+914041897778";
+
+// ECOSYSTEM LINKS
+const footerEcosystemLinks = [
+  { label: "ASKOXY.AI", href: "https://www.askoxy.ai/" },
+  { label: "BLOGS", href: "https://www.askoxy.ai/myblogs" },
+  { label: "JOBS", href: "https://www.askoxy.ai/viewjobdetails/default/ALL" },
+  { label: "RADHAI", href: "https://www.askoxy.ai/radhAI" },
+  { label: "OXYNEWS", href: "https://www.askoxy.ai/oxynews" },
+  { label: "OXYJOURNEYS", href: "https://www.oxyjourneys.com/" },
+  { label: "BUY GOLD & SILVER", href: "https://www.oxygold.ai/" },
+  { label: "LENDER", href: "https://www.user.oxyloans.com/register" },
+  { label: "BORROWER", href: "https://www.user.oxyloans.com/borrower_register" },
+  { label: "OXYBRICKS", href: "https://www.oxybricks.world/interact/register/" },
+  { label: "STUDY ABROAD", href: "https://www.askoxy.ai/studyabroad" },
+  { label: "BHARATH AI STORE", href: "https://www.askoxy.ai/bharath-aistore" },
+  { label: "TVRADHAKRISHNA.COM", href: "https://tvradhakrishna.com/" },
+  { label: "OXYCHAIN", href: "http://bmv.money:2750/" },
+  { label: "OXYFINSERV", href: "https://www.oxyfinserv.com/" },
+  { label: "OXYLOANS", href: "https://oxyloans.com/" },
+];
 
 // QUICK LINKS
 const quickLinks = [
@@ -85,18 +109,14 @@ const OxyGlobalFooter: React.FC = () => {
     <footer
       className="
         border-t border-[#e8edf5]
-        bg-white px-4 pb-8 pt-12
+        bg-white px-4 pb-16 pt-12
         text-gray-700
-        sm:px-6
+        sm:px-6 sm:pb-10
         md:px-10
         lg:px-16
       "
     >
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.65, ease: "easeOut" }}
+      <div
         className="
           mx-auto grid max-w-7xl
           grid-cols-1 gap-10
@@ -120,8 +140,6 @@ const OxyGlobalFooter: React.FC = () => {
             <img
               src={OXYLOGO}
               alt="OXYGLOBAL"
-              loading="lazy"
-              decoding="async"
               className="
                 mb-5 h-10 w-auto
                 object-contain
@@ -211,6 +229,31 @@ const OxyGlobalFooter: React.FC = () => {
                 </a>
               </li>
             ))}
+
+            <li>
+              <button
+                type="button"
+                onClick={() =>
+                  window.scrollTo({
+                    top: 0,
+                    behavior: "smooth",
+                  })
+                }
+                className="
+                  flex cursor-pointer items-center gap-2
+                  text-gray-600
+                  transition-all duration-300
+                  hover:translate-x-1
+                  hover:text-[#2F5FAA]
+                "
+              >
+                <span className="text-[#2F5FAA]">
+                  <ArrowUp size={16} />
+                </span>
+
+                <span>Back to Top</span>
+              </button>
+            </li>
           </ul>
         </div>
 
@@ -220,9 +263,64 @@ const OxyGlobalFooter: React.FC = () => {
 
         <div>
           {/* TOLL FREE HELPLINE ABOVE OFFICE */}
-          <div className="mb-5">
-            <TollFreeHelpline variant="footer" />
-          </div>
+          <a
+            href={HELPLINE_LINK}
+            aria-label={`Call helpline ${HELPLINE_NUMBER}`}
+            className="
+              group mb-5 inline-flex
+              max-w-full flex-wrap
+              items-center justify-center
+              gap-x-2 gap-y-1.5
+              rounded-full
+              border border-[#D6E4F5]
+              bg-[#F1F6FD]
+              px-2.5 py-1.5
+              text-[#2F5FAA]
+              transition-all duration-300
+              hover:border-[#2F5FAA]
+              hover:bg-[#E7F0FB]
+              hover:shadow-[0_4px_14px_rgba(47,95,170,0.12)]
+            "
+          >
+            {/* PHONE ICON */}
+            <span
+              className="
+                flex h-7 w-7 shrink-0
+                items-center justify-center
+                rounded-full bg-[#2F5FAA]/10
+              "
+            >
+              <PhoneCall
+                size={14}
+                strokeWidth={2.1}
+                className="text-[#2F5FAA]"
+              />
+            </span>
+
+            {/* NUMBER */}
+            <span
+              className="
+                whitespace-nowrap
+                text-[12px] font-bold
+                sm:text-[13px]
+              "
+            >
+              Toll Free: {HELPLINE_NUMBER}
+            </span>
+
+            {/* AVAILABILITY */}
+            <span
+              className="
+                whitespace-nowrap rounded-full
+                bg-[#E5F5EA]
+                px-2 py-0.5
+                text-[10px] font-semibold
+                text-[#258344]
+              "
+            >
+              24/7 · 365 Days
+            </span>
+          </a>
 
           {/* OFFICE HEADING */}
           <h3
@@ -231,7 +329,7 @@ const OxyGlobalFooter: React.FC = () => {
               font-semibold text-gray-900
             "
           >
-            Office Address
+            Office
           </h3>
 
           <div className="space-y-4 text-sm">
@@ -289,33 +387,48 @@ const OxyGlobalFooter: React.FC = () => {
             </div>
           </div>
         </div>
-      </motion.div>
+      </div>
 
       {/* ================================= */}
-      {/* COPYRIGHT                         */}
+      {/* ECOSYSTEM LINKS & COPYRIGHT       */}
       {/* ================================= */}
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: 0.2 }}
-        className="
-          mx-auto mt-10 flex max-w-7xl
-          flex-col items-center
-          justify-between gap-3
-          border-t border-[#e8edf5]
-          pt-6 text-center
-          text-sm text-gray-600
-          md:mt-12 md:flex-row
-          md:text-left
-        "
-      >
-        <p>
-          © {new Date().getFullYear()}{" "}
-          OXYGLOBAL.TECH — All Rights Reserved
-        </p>
-      </motion.div>
+      <div className="mx-auto mt-10 max-w-7xl border-t border-[#e8edf5] pt-8 md:mt-12">
+        <nav
+          aria-label="OXY Ecosystem Links"
+          className="
+            mx-auto flex max-w-5xl flex-wrap
+            items-center justify-center
+            gap-x-5 gap-y-2.5
+            sm:gap-x-7
+          "
+        >
+          {footerEcosystemLinks.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="
+                text-[11px] font-semibold
+                tracking-wide text-gray-600
+                transition-colors duration-200
+                hover:text-[#2F5FAA]
+                sm:text-xs
+              "
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="mt-6 border-t border-[#e8edf5] pt-5 text-center text-xs text-gray-500 sm:text-sm">
+          <p>
+            © {new Date().getFullYear()}{" "}
+            OXYGLOBAL.TECH — All Rights Reserved
+          </p>
+        </div>
+      </div>
     </footer>
   );
 };
