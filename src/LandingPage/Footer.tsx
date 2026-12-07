@@ -19,6 +19,30 @@ import {
 const HELPLINE_NUMBER = "040 4189 7778";
 const HELPLINE_LINK = "tel:+914041897778";
 
+// ECOSYSTEM LINKS
+const footerEcosystemLinks = [
+  { label: "ASKOXY.AI", href: "https://www.askoxy.ai/" },
+  { label: "BLOGS", href: "https://www.askoxy.ai/myblogs" },
+  { label: "JOBS", href: "https://www.askoxy.ai/viewjobdetails/default/ALL" },
+  { label: "RADHAI", href: "https://www.askoxy.ai/radhAI" },
+  { label: "OXYNEWS", href: "https://www.askoxy.ai/oxynews" },
+  { label: "OXYJOURNEYS", href: "https://www.oxyjourneys.com/" },
+  { label: "BUY GOLD & SILVER", href: "https://www.oxygold.ai/" },
+  { label: "LENDER", href: "https://www.user.oxyloans.com/register" },
+  { label: "BORROWER", href: "https://www.user.oxyloans.com/borrower_register" },
+  { label: "OXYBRICKS", href: "https://www.oxybricks.world/interact/register/" },
+  { label: "STUDY ABROAD", href: "https://www.askoxy.ai/studyabroad" },
+  { label: "BHARATH AI STORE", href: "https://www.askoxy.ai/bharath-aistore" },
+  { label: "TVRADHAKRISHNA.COM", href: "https://tvradhakrishna.com/" },
+  { label: "OXYCHAIN", href: "http://bmv.money:2750/" },
+  { label: "OXYFINSERV", href: "https://www.oxyfinserv.com/" },
+  { label: "OXYLOANS", href: "https://oxyloans.com/" },
+  { label: "DRAMA.MONEY", href: "https://drama.money/" },
+  { label: "OXYTALENT", href: "https://www.oxytalent.com" },
+  { label: "GCCMATE", href: "https://www.askoxy.ai/gccmate" },
+  { label: "OXYJET", href: "https://www.oxyjet.club/" },
+];
+
 // QUICK LINKS
 const quickLinks = [
   {
@@ -308,25 +332,44 @@ const OxyGlobalFooter: React.FC = () => {
       </div>
 
       {/* ================================= */}
-      {/* COPYRIGHT                         */}
+      {/* ECOSYSTEM LINKS & COPYRIGHT       */}
       {/* ================================= */}
 
-      <div
-        className="
-          mx-auto mt-10 flex max-w-7xl
-          flex-col items-center
-          justify-between gap-3
-          border-t border-[#e8edf5]
-          pt-6 text-center
-          text-sm text-gray-500
-          md:mt-12 md:flex-row
-          md:text-left
-        "
-      >
-        <p>
-          © {new Date().getFullYear()}{" "}
-          OXYGLOBAL.TECH — All Rights Reserved
-        </p>
+      <div className="mx-auto mt-10 max-w-7xl border-t border-[#e8edf5] pt-8 md:mt-12">
+        <nav
+          aria-label="OXY Ecosystem Links"
+          className="
+            mx-auto flex max-w-5xl flex-wrap
+            items-center justify-center
+            gap-x-5 gap-y-2.5
+            sm:gap-x-7
+          "
+        >
+          {footerEcosystemLinks.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="
+                text-[11px] font-semibold
+                tracking-wide text-gray-600
+                transition-colors duration-200
+                hover:text-[#2F5FAA]
+                sm:text-xs
+              "
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="mt-6 border-t border-[#e8edf5] pt-5 text-center text-xs text-gray-500 sm:text-sm">
+          <p>
+            © {new Date().getFullYear()}{" "}
+            OXYGLOBAL.TECH — All Rights Reserved
+          </p>
+        </div>
       </div>
     </footer>
   );
