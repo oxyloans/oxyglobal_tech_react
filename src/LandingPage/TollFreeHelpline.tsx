@@ -183,6 +183,8 @@ const TollFreeHelpline: React.FC<TollFreeHelplineProps> = ({
             <img
               src={tollFreeIcon}
               alt="Toll Free"
+              loading="lazy"
+              decoding="async"
               className="h-7 w-7 object-contain brightness-0 invert sm:h-8 sm:w-8"
             />
 

@@ -1,18 +1,19 @@
-# OXYGLOBAL TECHNOLOGIES
+# OXYKART TECHNOLOGIES (OXYGLOBAL.TECH)
 
 > Scalable digital ecosystems connecting people, platforms, products, and capital for global innovation.
 
 ## About
-OXYGLOBAL TECHNOLOGIES is a global software technology company.
+OXYKART TECHNOLOGIES PVT LTD (brand name OXYGLOBAL.TECH), led by Founder & CEO Radhakrishna Thatavarti (TVRadhakrishna), is a global software technology company based in Hyderabad, India with global offices across USA, UK, UAE, and Australia.
 
-## Core Pillars (4P Model)
-- People: Global talent and innovation network
-- Platforms: Scalable software platforms across FinTech, PropTech, AI, and Blockchain
-- Products: Specialized digital products
-- Capital: Strategic capital integration
+## Public Pages
+- [Home — People, Platforms, Products & Capital](https://oxyglobaltech.net/): Company overview, 4P model, global presence, platforms, testimonials, and leadership team.
+- [Corporate Presentations & Pitch Decks](https://oxyglobaltech.net/corporatepresentations): Official corporate deck, 4P Ecosystem Partnership slides, OXY BFSAI slides, and Mission Million AI Cofounders initiatives.
+- [4P Ecosystem Partnership Model](https://oxyglobaltech.net/oxy4pecosystem): People, Platforms (OxyLoans, ASKOXY.AI, OxyBricks, Bharat AI Store, OxyGold), Products, and Capital.
+- [OXY BFSAI — Vibe Code & Responsible AI for BFSI](https://oxyglobaltech.net/oxybfsai): Regulation-native Generative AI platform (FinVibe & InsurVibe) built for RBI and IRDAI compliance.
 
-## Helpline
+## Helpline & Contact
 - Toll-Free: 040 4189 7778 (24/7)
+- CEO Email: CEO@oxyglobaltech.net
 
 ## Official Website
 https://oxyglobaltech.net

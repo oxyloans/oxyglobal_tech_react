@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import OXYGLOBAL_LOGO from "../assets/img/oxyglobal.webp";
+import { publicRoutes } from "../route-manifest";
 
 const navItems = [
   { label: "4P Models", href: "fourp-models" },
@@ -46,12 +47,6 @@ const Header: React.FC = () => {
       setMobileOpen(false);
     }
   };
-
-  const goToPresentations = () => {
-    navigate("/corporatepresentations");
-    setMobileOpen(false);
-  };
-
 
   useEffect(() => {
     const handleResize = () => {
@@ -109,6 +104,7 @@ const Header: React.FC = () => {
             <img
               src={OXYGLOBAL_LOGO}
               alt="OXYGLOBAL"
+              decoding="async"
               className="h-14 w-auto object-contain sm:h-10 md:h-11 lg:h-12 xl:h-16"
             />
           </button>
@@ -143,13 +139,12 @@ const Header: React.FC = () => {
 
           {/* Desktop CTA Buttons */}
           <div className="hidden items-center gap-3 lg:flex">
-            <button
-              type="button"
-              onClick={goToPresentations}
+            <Link
+              to={publicRoutes.corporatePresentations}
               className="rounded-full border border-[#2F5FAA] bg-white px-5 py-2.5 text-sm font-semibold text-[#2F5FAA] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F4F8FF]"
             >
               Explore Presentations
-            </button>
+            </Link>
 
           </div>
 
@@ -193,13 +188,13 @@ const Header: React.FC = () => {
               })}
 
               <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <button
-                  type="button"
-                  onClick={goToPresentations}
+                <Link
+                  to={publicRoutes.corporatePresentations}
+                  onClick={() => setMobileOpen(false)}
                   className="rounded-2xl border border-[#2F5FAA] bg-white px-4 py-3 text-center text-sm font-semibold text-[#2F5FAA] transition-all duration-300 hover:bg-[#F4F8FF]"
                 >
                   Explore Presentations
-                </button>
+                </Link>
 
               </div>
             </div>

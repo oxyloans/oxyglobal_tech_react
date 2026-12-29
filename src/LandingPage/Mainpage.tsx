@@ -393,7 +393,7 @@ const OxyGlobalHero: React.FC = () => {
             "
           >
             <span className="font-semibold text-[#111827]">
-              OXYGLOBAL TECHNOLOGIES{" "}
+              OXYKART TECHNOLOGIES{" "}
             </span>
             is a global software technology company
             building modern, scalable digital ecosystems

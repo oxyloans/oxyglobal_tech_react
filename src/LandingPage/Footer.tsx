@@ -1,7 +1,9 @@
 
 import React from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import OXYLOGO from "../assets/img/oxyglobal.png";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import OXYLOGO from "../assets/img/oxyglobal.webp";
+import SocialMediaLinks from "./SocialMediaLinks";
+import { publicRoutes } from "../route-manifest";
 
 import {
   MapPin,
@@ -13,6 +15,7 @@ import {
   MessageSquareQuote,
   Boxes,
   PhoneCall,
+  ArrowUp,
 } from "lucide-react";
 
 // HELPLINE DETAILS
@@ -64,6 +67,22 @@ const quickLinks = [
     label: "Testimonials",
     href: "testimonials",
     icon: <MessageSquareQuote size={16} />,
+  },
+];
+
+// CRAWLABLE INTERNAL PAGES (FOR SEO & GOOGLE SITELINKS)
+const internalPageLinks = [
+  {
+    label: "Corporate Presentations",
+    to: publicRoutes.corporatePresentations,
+  },
+  {
+    label: "4P Ecosystem Model",
+    to: publicRoutes.oxy4pEcosystem,
+  },
+  {
+    label: "OXY BFSAI Platform",
+    to: publicRoutes.oxyBfsai,
   },
 ];
 
@@ -143,6 +162,8 @@ const OxyGlobalFooter: React.FC = () => {
             <img
               src={OXYLOGO}
               alt="OXYGLOBAL"
+              loading="lazy"
+              decoding="async"
               className="
                 mb-5 h-10 w-auto
                 object-contain
@@ -158,38 +179,34 @@ const OxyGlobalFooter: React.FC = () => {
               leading-relaxed text-gray-600
             "
           >
-            OXYGLOBAL TECHNOLOGIES is a global
+            OXYKART TECHNOLOGIES is a global
             software technology company building
             scalable digital ecosystems connecting
             people, platforms, products, and capital
             for global innovation.
           </p>
 
-          {/* CEO CONTACT */}
-          <div className="mt-6 space-y-3 text-sm">
-            <p className="font-semibold text-gray-900">
-              Get in Touch with our CEO
-            </p>
-
-            <a
-              href="mailto:CEO@oxyglobaltech.net"
+          {/* GLOBAL OFFICES */}
+          <div className="mt-5 flex items-start gap-2 text-sm">
+            <Globe
+              size={16}
               className="
-                flex items-center gap-2
-                break-all
-                transition-colors duration-300
-                hover:text-[#36A35C]
+                mt-1 shrink-0
+                text-[#36A35C]
               "
-            >
-              <Mail
-                size={16}
-                className="shrink-0 text-[#36A35C]"
-              />
+            />
 
-              <span>
-                CEO@oxyglobaltech.net
-              </span>
-            </a>
+            <span className="leading-relaxed text-gray-600">
+              We have Global Offices Across
+              <br />
+              <strong>
+                USA, UK, UAE and Australia
+              </strong>
+            </span>
           </div>
+
+          {/* SOCIAL MEDIA (TABLET & MOBILE ONLY) */}
+          <SocialMediaLinks variant="footer" />
         </div>
 
         {/* ================================= */}
@@ -233,21 +250,45 @@ const OxyGlobalFooter: React.FC = () => {
               </li>
             ))}
           </ul>
+
+          <h4 className="mb-3 mt-6 text-sm font-semibold text-gray-900">
+            Explore Pages
+          </h4>
+
+          <ul className="space-y-2.5 text-sm">
+            {internalPageLinks.map((page) => (
+              <li key={page.to}>
+                <Link
+                  to={page.to}
+                  className="
+                    flex items-center gap-2
+                    text-gray-600
+                    transition-all duration-300
+                    hover:translate-x-1
+                    hover:text-[#2F5FAA]
+                  "
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#36A35C]" />
+                  <span>{page.label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* ================================= */}
-        {/* RIGHT SECTION - OFFICE            */}
+        {/* RIGHT SECTION - CONTACT US        */}
         {/* ================================= */}
 
         <div>
-          {/* OFFICE HEADING */}
+          {/* CONTACT US HEADING */}
           <h3
             className="
               mb-4 text-lg
               font-semibold text-gray-900
             "
           >
-            Office
+            Contact Us
           </h3>
 
           <div className="space-y-4 text-sm">
@@ -261,47 +302,35 @@ const OxyGlobalFooter: React.FC = () => {
                 "
               />
 
-              <span className="leading-relaxed text-gray-600">
-                CC-02, Indu Fortune Fields,
-                The Annexe, Phase-13,
-                <br />
-                KPHB, Kukatpally, Hyderabad,
-                Telangana - 500085
-              </span>
+              <address className="min-w-0 not-italic leading-relaxed text-gray-600 break-words">
+                <span className="block font-semibold text-gray-800">
+                  OXYKART TECHNOLOGIES PVT LTD,
+                </span>
+                Phase 9, The Annexe Phase-13, INDU FORTUNE FIELDS, CC-02,
+                Ground Floor, Block-C, KPHB, Hyderabad, Telangana - 500085
+              </address>
             </div>
 
-            {/* GLOBAL OFFICES */}
+            {/* LEGAL BUSINESS & BRAND NAME */}
             <div className="flex items-start gap-2">
-              <Globe
-                size={16}
-                className="
-                  mt-1 shrink-0
-                  text-[#36A35C]
-                "
-              />
-
-              <span className="leading-relaxed text-gray-600">
-                We have Global Offices Across
-                <br />
-
-                <strong>
-                  USA, UK, UAE and Australia
-                </strong>
-              </span>
-            </div>
-
-            {/* CIN */}
-            <div className="flex items-center gap-2">
               <Building2
                 size={16}
-                className="
-                  shrink-0 text-[#36A35C]
-                "
+                className="mt-1 shrink-0 text-[#2F5FAA]"
               />
-
-              <span className="break-all text-gray-600">
-                CIN : U70109TG2022PLC168903
-              </span>
+              <div className="min-w-0 space-y-1 leading-relaxed text-gray-600">
+                <p>
+                  <strong className="font-semibold text-gray-800">
+                    Legal Business Name:
+                  </strong>{" "}
+                  OXYKART TECHNOLOGIES PVT LTD
+                </p>
+                <p>
+                  <strong className="font-semibold text-gray-800">
+                    Brand Name:
+                  </strong>{" "}
+                  OXYGLOBAL.TECH
+                </p>
+              </div>
             </div>
 
             {/* TOLL FREE HELPLINE */}
@@ -327,6 +356,30 @@ const OxyGlobalFooter: React.FC = () => {
                 </span>
               </span>
             </a>
+
+            {/* CEO CONTACT */}
+            <div className="pt-1 space-y-1.5">
+             
+
+              <a
+                href="mailto:CEO@oxyglobaltech.net"
+                className="
+                  flex items-center gap-2
+                  break-all text-gray-600
+                  transition-colors duration-300
+                  hover:text-[#36A35C]
+                "
+              >
+                <Mail
+                  size={16}
+                  className="shrink-0 text-[#36A35C]"
+                />
+
+                <span>
+                  ceo@oxyglobaltech.net
+                </span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -364,11 +417,35 @@ const OxyGlobalFooter: React.FC = () => {
           ))}
         </nav>
 
-        <div className="mt-6 border-t border-[#e8edf5] pt-5 text-center text-xs text-gray-500 sm:text-sm">
-          <p>
+        <div className="mt-6 grid grid-cols-1 items-center gap-3 border-t border-[#e8edf5] pt-5 text-center text-xs text-gray-500 sm:text-sm md:grid-cols-3">
+          <p className="md:justify-self-start md:text-left">
             © {new Date().getFullYear()}{" "}
             OXYGLOBAL.TECH — All Rights Reserved
           </p>
+
+          <p className="font-medium text-gray-600 md:justify-self-center">
+            CIN : U72900TG2020PTC142391
+          </p>
+
+          <button
+            type="button"
+            onClick={() =>
+              window.scrollTo({
+                top: 0,
+                behavior: "smooth",
+              })
+            }
+            className="
+              inline-flex items-center justify-center gap-1.5
+              font-semibold text-[#2F5FAA]
+              transition-colors duration-200
+              hover:text-[#36A35C]
+              md:justify-self-end
+            "
+          >
+            <span>Back to Top</span>
+            <ArrowUp size={15} />
+          </button>
         </div>
       </div>
     </footer>

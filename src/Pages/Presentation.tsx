@@ -10,9 +10,16 @@ import {
   Cpu,
   Building2,
   ShieldCheck,
+  Maximize2,
+  Share2,
+  Check,
+  Sparkles,
+  FileText,
 } from "lucide-react";
 import Header from "../LandingPage/Header";
 import OxyGlobalFooter from "../LandingPage/Footer";
+import PageSeo from "../components/PageSeo";
+import { publicRoutes } from "../route-manifest";
 
 type Presentation = {
   id: number;
@@ -325,60 +332,115 @@ const GlossyCard: React.FC<{ link: ResourceLink }> = ({ link }) => {
 const PresentationCard: React.FC<{
   item: Presentation;
   index: number;
+  total: number;
   onDownload: (item: Presentation) => void;
-}> = ({ item, index, onDownload }) => {
+  onPreview: (item: Presentation) => void;
+}> = ({ item, index, total, onDownload, onPreview }) => {
   const reverse = index % 2 === 1;
   const imgVar = reverse ? fadeRight : fadeLeft;
   const txtVar = reverse ? fadeLeft : fadeRight;
+  const [iframeLoaded, setIframeLoaded] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const handleShare = async () => {
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: item.title,
+          text: item.description,
+          url: item.driveLink,
+        });
+        return;
+      }
+      await navigator.clipboard.writeText(item.driveLink);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Ignore user-cancelled share sheet
+    }
+  };
 
   return (
     <motion.div
       key={item.id}
+      id={`presentation-${item.id}`}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.12 }}
       variants={stagger}
-      className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16"
+      className="scroll-mt-28 grid items-center gap-8 lg:grid-cols-2 lg:gap-14"
     >
       <motion.div variants={imgVar} className={reverse ? "lg:order-2" : ""}>
-        <div className="overflow-hidden rounded-[24px] shadow-xl ring-1 ring-gray-200">
-          <div className="h-1 w-full" style={{ backgroundColor: item.accent }} />
+        <div className="overflow-hidden rounded-[22px] bg-white shadow-xl ring-1 ring-gray-200/90">
+          <div className="h-1.5 w-full" style={{ backgroundColor: item.accent }} />
 
-          <div
-            className="relative bg-gray-50"
-            style={{ height: "clamp(220px,34vw,400px)" }}
-          >
-            <iframe
-              src={item.embedLink}
-              title={item.title}
-              className="h-full w-full"
-              allow="autoplay"
-            />
-
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent px-5 py-4">
+          {/* Clean top bar above iframe so Drive controls at the bottom remain unobstructed */}
+          <div className="flex items-center justify-between gap-3 border-b border-gray-100 bg-gray-50/80 px-4 py-2.5 sm:px-5">
+            <div className="min-w-0">
               <p
-                className="text-[10px] font-bold uppercase tracking-[0.2em]"
+                className="truncate text-[10px] font-bold uppercase tracking-[0.18em]"
                 style={{ color: item.accent }}
               >
                 {item.subtitle}
               </p>
-
-              <h3 className="mt-0.5 text-sm font-bold text-white sm:text-base">
+              <h3 className="truncate text-xs font-bold text-[#0A0F1E] sm:text-sm">
                 {item.title}
               </h3>
             </div>
+
+            <button
+              type="button"
+              onClick={() => onPreview(item)}
+              aria-label={`Expand ${item.title} preview`}
+              title="Fullscreen preview"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-gray-700 shadow-xs transition-colors hover:border-gray-300 hover:bg-gray-100"
+            >
+              <Maximize2 size={13} />
+              <span className="hidden sm:inline">Expand</span>
+            </button>
+          </div>
+
+          <div
+            className="relative bg-gray-100"
+            style={{ height: "clamp(240px, 36vw, 410px)" }}
+          >
+            {!iframeLoaded && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-gray-50 to-gray-100 text-gray-400">
+                <FileText size={28} className="animate-pulse" />
+                <span className="text-xs font-medium">Loading presentation...</span>
+              </div>
+            )}
+
+            <iframe
+              src={item.embedLink}
+              title={item.title}
+              loading="lazy"
+              onLoad={() => setIframeLoaded(true)}
+              className="h-full w-full border-0"
+              allow="autoplay"
+            />
           </div>
         </div>
       </motion.div>
 
       <motion.div variants={stagger} className={reverse ? "lg:order-1" : ""}>
-        <motion.p
+        <motion.div
           variants={txtVar}
-          className="mb-3 text-[11px] font-bold uppercase tracking-[0.22em]"
-          style={{ color: item.accent }}
+          className="mb-3 flex flex-wrap items-center gap-2.5"
         >
-          {item.subtitle}
-        </motion.p>
+          <span
+            className="inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em]"
+            style={{
+              backgroundColor: item.accent + "14",
+              color: item.accent,
+            }}
+          >
+            {item.subtitle}
+          </span>
+          <span className="text-xs font-semibold text-gray-400">
+            Deck {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+          </span>
+        </motion.div>
 
         <motion.h2
           variants={txtVar}
@@ -389,12 +451,12 @@ const PresentationCard: React.FC<{
 
         <motion.p
           variants={txtVar}
-          className="mt-4 text-sm leading-7 text-[#4B5563] sm:text-[15px]"
+          className="mt-3.5 text-sm leading-7 text-[#4B5563] sm:text-[15px]"
         >
           {item.description}
         </motion.p>
 
-        <motion.ul variants={stagger} className="mt-6 space-y-3">
+        <motion.ul variants={stagger} className="mt-5 space-y-2.5 sm:mt-6 sm:space-y-3">
           {item.points.map((point, i) => (
             <motion.li
               key={i}
@@ -413,7 +475,7 @@ const PresentationCard: React.FC<{
           ))}
         </motion.ul>
 
-        <motion.div variants={itemFade} className="mt-8 flex flex-wrap gap-3">
+        <motion.div variants={itemFade} className="mt-7 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           <motion.a
             href={item.driveLink}
             target="_blank"
@@ -421,22 +483,45 @@ const PresentationCard: React.FC<{
             whileHover={{ scale: 1.03, y: -2 }}
             whileTap={{ scale: 0.97 }}
             transition={{ type: "spring", stiffness: 420, damping: 22 }}
-            className="inline-flex items-center gap-2 rounded-xl border-2 border-[#0A0F1E] bg-transparent px-5 py-2.5 text-sm font-semibold text-[#0A0F1E] transition-colors hover:bg-[#0A0F1E] hover:text-white"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-[#0A0F1E] bg-transparent px-5 py-2.5 text-sm font-semibold text-[#0A0F1E] transition-colors hover:bg-[#0A0F1E] hover:text-white sm:w-auto"
           >
             <ExternalLink size={15} />
             Open Presentation
           </motion.a>
 
           <motion.button
+            type="button"
             onClick={() => onDownload(item)}
             whileHover={{ scale: 1.03, y: -2 }}
             whileTap={{ scale: 0.97 }}
             transition={{ type: "spring", stiffness: 420, damping: 22 }}
             style={{ backgroundColor: item.accent }}
-            className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-opacity hover:opacity-90"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-opacity hover:opacity-90 sm:w-auto"
           >
             <Download size={15} />
             Download PDF
+          </motion.button>
+
+          <motion.button
+            type="button"
+            onClick={handleShare}
+            whileHover={{ scale: 1.03, y: -2 }}
+            whileTap={{ scale: 0.97 }}
+            transition={{ type: "spring", stiffness: 420, damping: 22 }}
+            aria-label={`Copy link for ${item.title}`}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-100 sm:w-auto"
+          >
+            {copied ? (
+              <>
+                <Check size={15} className="text-[#059669]" />
+                <span className="text-[#059669]">Link Copied</span>
+              </>
+            ) : (
+              <>
+                <Share2 size={15} />
+                <span>Share</span>
+              </>
+            )}
           </motion.button>
         </motion.div>
       </motion.div>
@@ -480,18 +565,39 @@ const OurUniquePlatforms: React.FC = () => {
 const PresentationsSection: React.FC = () => {
   const [downloadPresentation, setDownloadPresentation] =
     useState<Presentation | null>(null);
+  const [previewPresentation, setPreviewPresentation] =
+    useState<Presentation | null>(null);
   const [isFormOpened, setIsFormOpened] = useState(false);
+  const [downloadStarted, setDownloadStarted] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = downloadPresentation ? "hidden" : "";
+    const hasModal = Boolean(downloadPresentation || previewPresentation);
+    document.body.style.overflow = hasModal ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [downloadPresentation]);
+  }, [downloadPresentation, previewPresentation]);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setDownloadPresentation(null);
+        setPreviewPresentation(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const getDirectDownloadLink = (driveLink: string) => {
     const match = driveLink.match(/\/d\/([^/]+)/);
@@ -502,7 +608,7 @@ const PresentationsSection: React.FC = () => {
   };
 
   const handleOpenForm = () => {
-    window.open(GOOGLE_FORM_LINK, "_blank");
+    window.open(GOOGLE_FORM_LINK, "_blank", "noopener,noreferrer");
     setIsFormOpened(true);
   };
 
@@ -516,25 +622,45 @@ const PresentationsSection: React.FC = () => {
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
+    setDownloadStarted(true);
   };
 
   const openDownloadModal = (item: Presentation) => {
+    setPreviewPresentation(null);
     setDownloadPresentation(item);
     setIsFormOpened(false);
+    setDownloadStarted(false);
   };
+
+  const quickNavItems = [
+    { label: "Corporate Deck", id: "presentation-1" },
+    { label: "4P Ecosystem", id: "presentation-2" },
+    { label: "OXY BFSAI", id: "presentation-3" },
+    { label: "Unique Platforms", id: "unique-platforms" },
+    { label: "Mission Million AI", id: "presentation-4" },
+  ];
 
   return (
     <>
+      <PageSeo route={publicRoutes.corporatePresentations} />
       <Header />
 
       <main className="w-full bg-white">
-        <section className="bg-white px-5 pb-10 pt-24 sm:pt-28">
+        <section className="bg-gradient-to-b from-[#F4F7FC] to-white px-4 pb-8 pt-24 sm:px-6 sm:pb-10 sm:pt-28 lg:pt-32">
           <motion.div
             initial="hidden"
             animate="visible"
             variants={stagger}
-            className="mx-auto max-w-3xl text-center"
+            className="mx-auto max-w-4xl text-center"
           >
+            <motion.div
+              variants={fadeUp}
+              className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-[#2f5faa]/15 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#2f5faa] shadow-xs"
+            >
+              <Sparkles size={14} />
+              <span>Corporate & Initiative Presentations</span>
+            </motion.div>
+
             <motion.h1
               variants={fadeUp}
               className="text-3xl font-extrabold leading-tight tracking-tight text-[#2f5faa] sm:text-4xl lg:text-5xl"
@@ -544,33 +670,57 @@ const PresentationsSection: React.FC = () => {
 
             <motion.p
               variants={fadeUp}
-              className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#6B7280] sm:text-base"
+              className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#6B7280] sm:text-base"
             >
               Deep dives into our ecosystem, AI platforms, BFSI innovation, and
               the Mission Million AI Cofounders initiative.
             </motion.p>
+
+            {/* Quick Jump Pills */}
+            <motion.nav
+              variants={fadeUp}
+              aria-label="Presentation quick navigation"
+              className="mt-7 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5"
+            >
+              {quickNavItems.map((nav) => (
+                <button
+                  key={nav.id}
+                  type="button"
+                  onClick={() => scrollToSection(nav.id)}
+                  className="rounded-full border border-gray-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-gray-700 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#2f5faa]/40 hover:text-[#2f5faa] sm:px-4 sm:py-2 sm:text-xs"
+                >
+                  {nav.label}
+                </button>
+              ))}
+            </motion.nav>
           </motion.div>
         </section>
 
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-14">
-          <div className="space-y-24">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-8 sm:py-14 lg:px-14 lg:py-16">
+          <div className="space-y-16 sm:space-y-20 lg:space-y-24">
             {firstPresentations.map((item, index) => (
               <PresentationCard
                 key={item.id}
                 item={item}
                 index={index}
+                total={presentations.length}
                 onDownload={openDownloadModal}
+                onPreview={setPreviewPresentation}
               />
             ))}
 
-            <OurUniquePlatforms />
+            <div id="unique-platforms" className="scroll-mt-28">
+              <OurUniquePlatforms />
+            </div>
 
             {missionMillionPresentations.map((item, index) => (
               <PresentationCard
                 key={item.id}
                 item={item}
                 index={index + firstPresentations.length}
+                total={presentations.length}
                 onDownload={openDownloadModal}
+                onPreview={setPreviewPresentation}
               />
             ))}
           </div>
@@ -625,7 +775,7 @@ const PresentationsSection: React.FC = () => {
                 </motion.button>
               </div>
 
-              <div className="px-6 pb-6">
+              <div className="px-6 pb-[calc(24px+env(safe-area-inset-bottom))] sm:pb-6">
                 <p className="text-sm leading-6 text-[#6B7280]">
                   Complete the short Google Form first — the download unlocks
                   right after.
@@ -659,6 +809,7 @@ const PresentationsSection: React.FC = () => {
 
                   {!isFormOpened && (
                     <motion.button
+                      type="button"
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                       onClick={handleOpenForm}
@@ -691,12 +842,15 @@ const PresentationsSection: React.FC = () => {
                       Download PDF
                     </p>
                     <p className="text-xs text-[#9CA3AF]">
-                      Full presentation file
+                      {downloadStarted
+                        ? "Download started — check your browser downloads"
+                        : "Full presentation file"}
                     </p>
                   </div>
 
                   {isFormOpened && (
                     <motion.button
+                      type="button"
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                       onClick={handleDownload}
@@ -704,14 +858,91 @@ const PresentationsSection: React.FC = () => {
                       className="inline-flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold text-white shadow-md"
                     >
                       <Download size={13} />
-                      Download
+                      {downloadStarted ? "Download Again" : "Download"}
                     </motion.button>
                   )}
                 </div>
 
-                <p className="mt-5 text-center text-xs text-[#D1D5DB]">
+                <p className="mt-5 text-center text-xs text-[#9CA3AF]">
                   Thank you for your interest in OXYGLOBAL.TECH
                 </p>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* FULLSCREEN PREVIEW MODAL */}
+      <AnimatePresence>
+        {previewPresentation && (
+          <motion.div
+            variants={backdropV}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-6"
+            onClick={() => setPreviewPresentation(null)}
+          >
+            <motion.div
+              variants={modalV}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              onClick={(e) => e.stopPropagation()}
+              className="flex h-[88vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 px-4 py-3 sm:px-6">
+                <div className="min-w-0">
+                  <p
+                    className="text-[10px] font-bold uppercase tracking-[0.18em]"
+                    style={{ color: previewPresentation.accent }}
+                  >
+                    {previewPresentation.subtitle}
+                  </p>
+                  <h3 className="truncate text-sm font-extrabold text-[#0A0F1E] sm:text-base">
+                    {previewPresentation.title}
+                  </h3>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <a
+                    href={previewPresentation.driveLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+                  >
+                    <ExternalLink size={13} />
+                    <span className="hidden sm:inline">Open in Drive</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => openDownloadModal(previewPresentation)}
+                    style={{ backgroundColor: previewPresentation.accent }}
+                    className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-white shadow-xs hover:opacity-90"
+                  >
+                    <Download size={13} />
+                    <span className="hidden sm:inline">Download PDF</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setPreviewPresentation(null)}
+                    aria-label="Close preview"
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+              </div>
+
+              <div className="relative flex-1 bg-gray-100">
+                <iframe
+                  src={previewPresentation.embedLink}
+                  title={`${previewPresentation.title} fullscreen preview`}
+                  className="h-full w-full border-0"
+                  allow="autoplay"
+                />
               </div>
             </motion.div>
           </motion.div>
