@@ -57,11 +57,14 @@ function buildSemanticRootFallback(route: PublicRoutePath): string {
     })
     .join(" | ");
 
-  return `<div id="root"><main><h1>${escapeHtml(
-    meta.h1,
-  )}</h1><p>${escapeHtml(
-    meta.summary,
-  )}</p><nav aria-label="Site navigation">${navLinks}</nav></main></div>`;
+  return `<div id="root"></div>
+    <noscript>
+      <main>
+        <h1>${escapeHtml(meta.h1)}</h1>
+        <p>${escapeHtml(meta.summary)}</p>
+        <nav aria-label="Site navigation">${navLinks}</nav>
+      </main>
+    </noscript>`;
 }
 
 function injectRouteSeoIntoHtml(

@@ -251,7 +251,7 @@ const OxyGlobalFooter: React.FC = () => {
             ))}
           </ul>
 
-          <h4 className="mb-3 mt-6 text-sm font-semibold text-gray-900">
+          {/* <h4 className="mb-3 mt-6 text-sm font-semibold text-gray-900">
             Explore Pages
           </h4>
 
@@ -273,7 +273,7 @@ const OxyGlobalFooter: React.FC = () => {
                 </Link>
               </li>
             ))}
-          </ul>
+          </ul> */}
         </div>
 
         {/* ================================= */}
